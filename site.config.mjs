@@ -4,7 +4,7 @@ export default {
   // Public Notion database that holds the posts (Share → Publish must be on).
   notionPageId: process.env.NOTION_PAGE_ID || "8667b2af4fc04226a7eb48e45841ab0c",
 
-  title: "Dia-blog",
+  title: "thoughts",
   description: "Welcome!",
   lang: "en",
   since: 2023,

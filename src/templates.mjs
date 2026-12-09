@@ -56,9 +56,6 @@ ${extraHead}
   <div class="wrap">
     <a class="wordmark" href="${url()}">${esc(config.title)}</a>
     <nav>
-      <a href="${url()}">Posts</a>
-      ${config.hasAbout ? `<a href="${url("about/")}">About</a>` : ""}
-      <a href="${url("feed.xml")}">RSS</a>
       <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
@@ -74,7 +71,6 @@ ${body}
     <span>© ${since} ${esc(config.profile.name)}</span>
     <span class="footer-links">
       ${config.profile.links.map((l) => `<a href="${esc(l.href)}" rel="me noopener">${esc(l.label)}</a>`).join("")}
-      <a href="${url("feed.xml")}">RSS</a>
     </span>
   </div>
 </footer>
@@ -103,15 +99,6 @@ ${body}
     }
 
     const body = `
-<section class="intro wrap">
-  <img class="avatar" src="${asset(config.profile.image)}" alt="" width="72" height="72">
-  <div>
-    <h1>${esc(config.profile.name)}</h1>
-    <p class="role">${esc(config.profile.role)}</p>
-    ${config.profile.bio ? `<p class="bio">${esc(config.profile.bio)}</p>` : ""}
-  </div>
-</section>
-
 <section class="wrap finder" aria-label="Find a post">
   <input id="search" type="search" placeholder="Search ${posts.length} posts" autocomplete="off" aria-label="Search posts">
   <div class="chips" role="group" aria-label="Filter by tag">

@@ -32,11 +32,10 @@ async function main() {
   await copyAssets()
 
   console.log("Loading posts from Notion…")
-  const all = await getPosts(config.notionPageId)
+  const all = (await getPosts(config.notionPageId)).filter((p) => p.slug !== "about")
   if (all.length === 0) throw new Error("No public posts found in the Notion database.")
 
   const listed = all.filter((p) => p.status[0] === "Public" && p.type[0] === "Post")
-  config.hasAbout = all.some((p) => p.slug === "about")
   const t = createTemplates(config)
   const mediaUrl = `${config.basePath}/media`
 
