@@ -1,0 +1,24 @@
+{
+  "name": "dia-blog-pages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static version of the blog, built from Notion and hosted on GitHub Pages",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "preview": "node src/serve.mjs",
+    "dev": "node src/build.mjs && node src/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "katex": "^0.18.4",
+    "notion-client": "^8.0.8",
+    "notion-types": "^8.0.8",
+    "notion-utils": "^8.0.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-notion-x": "^8.0.8"
+  }
+}
